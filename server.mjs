@@ -44,11 +44,21 @@ const redirects = {
 	'/win': 'https://github.com/shreeve-dev/debloat/releases/latest/download/install.ps1',
 };
 
+// Routes Astro registers by default that this site never uses. The image
+// optimisation endpoint is the only one: no page uses astro:assets, so it is
+// answered here and never reaches the adapter.
+const disabledPaths = new Set(['/_image']);
+
 const server = http.createServer((req, res) => {
 	for (const [name, value] of Object.entries(securityHeaders)) {
 		res.setHeader(name, value);
 	}
 	const path = (req.url ?? '/').split('?')[0].replace(/\/+$/, '');
+	if (disabledPaths.has(path)) {
+		res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+		res.end('Not found\n');
+		return;
+	}
 	const target = redirects[path];
 	if (target && (req.method === 'GET' || req.method === 'HEAD')) {
 		res.writeHead(302, { Location: target, 'Cache-Control': 'no-store' });
