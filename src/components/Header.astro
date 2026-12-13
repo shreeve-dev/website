@@ -9,6 +9,10 @@ const links = [
 	{ href: '/#security', label: 'Security' },
 	{ href: '/#contact', label: 'Contact' },
 ];
+
+// Private homelab portal. It sits behind Cloudflare Access, so this is only a link:
+// the sign-in itself happens on Cloudflare, not on this site.
+const portalUrl = 'https://my.shreeve.dev';
 ---
 
 <header class="site-header">
@@ -23,6 +27,9 @@ const links = [
 						</li>
 					))
 				}
+				<li>
+					<a class="site-nav__signin" href={portalUrl} rel="noopener">Sign in</a>
+				</li>
 			</ul>
 		</nav>
 	</div>
