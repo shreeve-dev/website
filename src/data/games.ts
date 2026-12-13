@@ -15,8 +15,6 @@ export const curseforgeInstallUrl = `curseforge://install?addonId=${modpack.curs
 export const curseforgeFileUrl = `${modpack.pageUrl}/files/${modpack.curseforgeFileId}`;
 export const curseforgeAppUrl = 'https://www.curseforge.com/download/app';
 
-export const statusUrl = 'https://metrics.shreeve.dev';
-
 export const servers = {
 	modded: { address: 'mc-modded.shreeve.dev' },
 	minecraft: { address: 'minecraft.shreeve.dev', version: '26.3' },
